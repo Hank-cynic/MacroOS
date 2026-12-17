@@ -133,5 +133,15 @@
     showToast('New chat preview. Conversation saving will be added with the private account system.');
   });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://iowgqtzqrniygzpyghou.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4b3Zbyy6Nblro57IQwL5Dg_l_ayyFaN";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
