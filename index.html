@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>MacroOS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#101114; --panel:#17191e; --panel2:#20232a; --line:#2c3039;
+      --text:#f3f4f6; --muted:#a0a5b1; --accent:#a78bfa; --accent2:#7c3aed;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+    button,textarea { font:inherit; }
+    .app { min-height:100dvh; display:grid; grid-template-columns:260px 1fr; }
+    aside { background:#14161a; border-right:1px solid var(--line); padding:18px 14px; display:flex; flex-direction:column; gap:18px; }
+    .brand { display:flex; align-items:center; gap:10px; padding:4px 8px 14px; }
+    .logo { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(145deg,#a78bfa,#6d28d9); font-weight:800; color:white; }
+    .brand strong { font-size:17px; letter-spacing:.2px; }
+    .new-chat { border:1px solid var(--line); color:var(--text); background:var(--panel2); border-radius:12px; padding:11px 12px; text-align:left; cursor:pointer; }
+    .side-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1.2px; padding:4px 8px; }
+    .history-empty { color:#777e8c; font-size:13px; padding:0 8px; }
+    .account { margin-top:auto; border-top:1px solid var(--line); padding:14px 8px 4px; color:var(--muted); font-size:13px; }
+    main { min-width:0; display:flex; flex-direction:column; min-height:100dvh; }
+    header { height:62px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 22px; }
+    header .status { color:var(--muted); font-size:12px; }
+    .mobile-brand { display:none; font-weight:700; }
+    .content { width:min(850px,100%); margin:0 auto; padding:48px 24px 24px; flex:1; }
+    .welcome { text-align:center; margin:8vh auto 42px; }
+    .welcome .orb { width:62px; height:62px; border-radius:20px; margin:0 auto 20px; display:grid; place-items:center; background:linear-gradient(145deg,#a78bfa,#6d28d9); font-size:27px; font-weight:800; }
+    h1 { font-size:clamp(28px,5vw,40px); margin:0 0 10px; letter-spacing:-1.2px; }
+    .welcome p { color:var(--muted); margin:0; }
+    .capabilities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:32px auto; max-width:620px; }
+    .cap { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; color:#d8dbe2; font-size:13px; }
+    .cap b { display:block; color:var(--text); margin-bottom:4px; font-size:14px; }
+    .composer-wrap { width:min(850px,100%); margin:0 auto; padding:18px 24px 24px; }
+    .composer { border:1px solid #3a3e49; background:var(--panel); border-radius:18px; padding:12px; box-shadow:0 12px 40px #0004; }
+    textarea { display:block; width:100%; resize:vertical; min-height:54px; max-height:180px; color:var(--text); background:transparent; border:0; outline:0; padding:8px; }
+    textarea::placeholder { color:#818795; }
+    .tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tool, .send { border:1px solid var(--line); background:var(--panel2); color:#e5e7eb; border-radius:10px; padding:8px 11px; cursor:pointer; font-size:12px; }
+    .send { margin-left:auto; background:var(--accent2); border-color:var(--accent2); color:white; font-weight:650; padding-inline:16px; }
+    button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .note { color:#858b98; text-align:center; font-size:11px; padding-top:10px; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#292d36; border:1px solid #414653; color:white; padding:11px 15px; border-radius:12px; box-shadow:0 8px 30px #0008; opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; text-align:center; font-size:13px; }
+    .toast.show { opacity:1; }
+    @media(max-width:700px) {
+      .app { grid-template-columns:1fr; }
+      aside { display:none; }
+      header { height:56px; padding:0 16px; }
+      .mobile-brand { display:block; }
+      header .status { font-size:11px; }
+      .content { padding:25px 17px 10px; }
+      .welcome { margin:7vh auto 28px; }
+      .capabilities { gap:9px; }
+      .cap { padding:12px; }
+      .composer-wrap { padding:12px 12px 18px; }
+      .tool { padding:8px 9px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">M</div><strong>MacroOS</strong></div>
+    <button class="new-chat" id="newChat">＋ &nbsp; New chat</button>
+    <div>
+      <div class="side-label">Recent conversations</div>
+      <div class="history-empty">Your conversations will appear here after account and memory services are connected.</div>
+    </div>
+    <div class="account">Independent assistant interface<br><span style="color:#747b89">Account system not connected yet</span></div>
+  </aside>
+  <main>
+    <header>
+      <div class="mobile-brand">MacroOS</div>
+      <div class="status">Preview · Setup in progress</div>
+      <div aria-label="Theme">🌙</div>
+    </header>
+    <section class="content">
+      <div class="welcome">
+        <div class="orb">M</div>
+        <h1>What can I help with?</h1>
+        <p>Your assistant workspace. The AI connection is the next step.</p>
+      </div>
+      <div class="capabilities">
+        <div class="cap"><b>✦ Conversation</b>Chat interface and conversation history.</div>
+        <div class="cap"><b>▧ File creation</b>Prepare downloadable HTML and document files.</div>
+        <div class="cap"><b>▣ Image tools</b>Upload pictures and connect image generation.</div>
+        <div class="cap"><b>◈ Memory</b>Private account-based memory, once secure storage is configured.</div>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="message" placeholder="Message MacroOS…" aria-label="Message MacroOS"></textarea>
+        <div class="tools">
+          <button class="tool" id="attach">＋ Attach</button>
+          <button class="tool" id="image">▧ Image</button>
+          <button class="tool" id="voice">◖ Voice</button>
+          <button class="send" id="send">Send ↑</button>
+        </div>
+        <input id="fileInput" type="file" accept="image/*,.pdf,.txt,.doc,.docx,.csv,.xlsx" multiple hidden>
+      </div>
+      <div class="note">Preview only. Don't enter private information until sign-in and secure storage are configured.</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+  document.getElementById('attach').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', event => {
+    const files = [...event.target.files];
+    if (files.length) showToast(`${files.length} file(s) selected. Upload processing will be added after secure storage is connected.`);
+  });
+  document.getElementById('image').addEventListener('click', () => showToast('Image generation will be connected after the AI provider is selected.'));
+  document.getElementById('voice').addEventListener('click', () => showToast('Voice support is planned for a later build.'));
+  document.getElementById('send').addEventListener('click', () => {
+    const value = document.getElementById('message').value.trim();
+    if (!value) return showToast('Type a message first.');
+    showToast('The AI brain is not connected yet. Your message was not sent or saved.');
+  });
+  document.getElementById('newChat').addEventListener('click', () => {
+    document.getElementById('message').value = '';
+    showToast('New chat preview. Conversation saving will be added with the private account system.');
+  });
+</script>
+</body>
+</html>
